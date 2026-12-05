@@ -10,7 +10,7 @@
     <Version>0.1.0-preview.1</Version>
     <Authors>Liteboxnz</Authors>
     <PackageId>LiteboxNZ.Brutal.Glfw</PackageId>
-    <Description>Unofficial browser-capable GLFW bindings for BRUTAL. Skips the desktop native-library load on browser-wasm. Temporary until Ahwoo.BRUTAL.Glfw ships the same guard.</Description>
+    <Description>Unofficial browser-capable GLFW bindings for BRUTAL. Skips the desktop native-library load on browser-wasm. Web builds require the .NET 11 wasm workload (net11.0-browser). Temporary until Ahwoo.BRUTAL.Glfw ships the same guard.</Description>
     <PackageReadmeFile>PackageReadme.md</PackageReadmeFile>
     <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
     <RepositoryUrl>https://github.com/Liteboxnz/BRUTAL</RepositoryUrl>

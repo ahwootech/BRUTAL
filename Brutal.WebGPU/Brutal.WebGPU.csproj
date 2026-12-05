@@ -9,7 +9,7 @@
     <Version>0.1.0-preview.1</Version>
     <Authors>Liteboxnz</Authors>
     <PackageId>LiteboxNZ.Brutal.WebGPU</PackageId>
-    <Description>Unofficial WebGPU bindings for BRUTAL, generated from webgpu.h, including browser-wasm. Ahwoo does not ship or support this package.</Description>
+    <Description>Unofficial WebGPU bindings for BRUTAL, generated from webgpu.h, including browser-wasm. Web builds require the .NET 11 wasm workload (net11.0-browser). Ahwoo does not ship or support this package.</Description>
     <PackageReadmeFile>PackageReadme.md</PackageReadmeFile>
     <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
     <RepositoryUrl>https://github.com/Liteboxnz/BRUTAL</RepositoryUrl>
