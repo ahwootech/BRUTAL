@@ -23,6 +23,6 @@
   <ItemGroup>
     <None Include="..\PackageReadme.md" Pack="true" PackagePath="\" />
     <None Include="..\LICENSE.txt" Pack="true" PackagePath="\" />
-    <None Include="LICENSES\BRUTAL-WEBGPU-THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="\" />
+    <None Include="LICENSES\BRUTAL-WEBGPU-THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="\" Condition="Exists('LICENSES\BRUTAL-WEBGPU-THIRD-PARTY-NOTICES.txt')" />
   </ItemGroup>
 </Project>
