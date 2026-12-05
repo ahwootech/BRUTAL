@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Brutal.Glfw</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Brutal.GlfwApi</RootNamespace>
+    <IsPackable>true</IsPackable>
+    <Version>0.1.0-preview.1</Version>
+    <Authors>Liteboxnz</Authors>
+    <PackageId>LiteboxNZ.Brutal.Glfw</PackageId>
+    <Description>Unofficial browser-capable GLFW bindings for BRUTAL. Skips the desktop native-library load on browser-wasm. Temporary until Ahwoo.BRUTAL.Glfw ships the same guard.</Description>
+    <PackageReadmeFile>PackageReadme.md</PackageReadmeFile>
+    <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
+    <RepositoryUrl>https://github.com/Liteboxnz/BRUTAL</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Ahwoo.BRUTAL.Core" Version="2026.10.4" />
+    <PackageReference Include="Ahwoo.BRUTAL.Glfw.Native" Version="2026.10.5" />
+    <PackageReference Include="Ahwoo.BRUTAL.Logging" Version="2026.10.3" />
+    <PackageReference Include="Ahwoo.BRUTAL.Numerics" Version="2026.10.2" />
+    <PackageReference Include="CommunityToolkit.HighPerformance" Version="8.4.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="buildTransitive\LiteboxNZ.Brutal.Glfw.targets" Pack="true" PackagePath="buildTransitive\" />
+    <None Include="..\PackageReadme.md" Pack="true" PackagePath="\" />
+    <None Include="..\LICENSE.txt" Pack="true" PackagePath="\" />
+  </ItemGroup>
+</Project>

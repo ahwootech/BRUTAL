@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Brutal.WebGpuApi</RootNamespace>
+    <IsPackable>true</IsPackable>
+    <Version>0.1.0-preview.1</Version>
+    <Authors>Liteboxnz</Authors>
+    <PackageId>LiteboxNZ.Brutal.WebGPU</PackageId>
+    <Description>Unofficial WebGPU bindings for BRUTAL, generated from webgpu.h, including browser-wasm. Ahwoo does not ship or support this package.</Description>
+    <PackageReadmeFile>PackageReadme.md</PackageReadmeFile>
+    <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
+    <RepositoryUrl>https://github.com/Liteboxnz/BRUTAL</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Ahwoo.Brutal.Core" Version="2026.10.4" />
+    <ProjectReference Include="..\Brutal.Glfw\Brutal.Glfw.csproj" />
+    <PackageReference Include="Ahwoo.Brutal.Numerics" Version="2026.10.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\PackageReadme.md" Pack="true" PackagePath="\" />
+    <None Include="..\LICENSE.txt" Pack="true" PackagePath="\" />
+    <None Include="LICENSES\BRUTAL-WEBGPU-THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="\" />
+  </ItemGroup>
+</Project>

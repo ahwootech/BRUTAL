@@ -1,0 +1,27 @@
+<Project>
+  <!-- Official GLFW and this package both produce Brutal.Glfw.dll. Drop the official
+       assembly so the browser static constructor in this package is the one that runs.
+       Update covers a direct PackageReference. The target covers the copy that
+       Ahwoo.Brutal.ImGui.Backends pulls in transitively. -->
+  <ItemGroup>
+    <PackageReference Update="Ahwoo.BRUTAL.Glfw" ExcludeAssets="all" />
+    <PackageReference Update="Ahwoo.Brutal.Glfw" ExcludeAssets="all" />
+  </ItemGroup>
+
+  <Target Name="DropOfficialAhwooGlfw"
+          AfterTargets="ResolvePackageAssets;ResolveLockFileReferences;ResolveAssemblyReferences"
+          BeforeTargets="FindReferenceAssembliesForReferences;GenerateBuildDependencyFile;CopyFilesToOutputDirectory">
+    <ItemGroup>
+      <ReferencePath Remove="@(ReferencePath)"
+                     Condition="$([System.String]::Copy('%(Identity)').ToLowerInvariant().Contains('ahwoo.brutal.glfw')) and !$([System.String]::Copy('%(Identity)').ToLowerInvariant().Contains('ahwoo.brutal.glfw.native'))" />
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)"
+                               Condition="$([System.String]::Copy('%(Identity)').ToLowerInvariant().Contains('ahwoo.brutal.glfw')) and !$([System.String]::Copy('%(Identity)').ToLowerInvariant().Contains('ahwoo.brutal.glfw.native'))" />
+      <ReferenceDependencyPaths Remove="@(ReferenceDependencyPaths)"
+                                Condition="$([System.String]::Copy('%(Identity)').ToLowerInvariant().Contains('ahwoo.brutal.glfw')) and !$([System.String]::Copy('%(Identity)').ToLowerInvariant().Contains('ahwoo.brutal.glfw.native'))" />
+      <RuntimeCopyLocalItems Remove="@(RuntimeCopyLocalItems)"
+                             Condition="$([System.String]::Copy('%(Identity)').ToLowerInvariant().Contains('ahwoo.brutal.glfw')) and !$([System.String]::Copy('%(Identity)').ToLowerInvariant().Contains('ahwoo.brutal.glfw.native'))" />
+      <ResolvedCompileFileDefinitions Remove="@(ResolvedCompileFileDefinitions)"
+                                     Condition="$([System.String]::Copy('%(Identity)').ToLowerInvariant().Contains('ahwoo.brutal.glfw')) and !$([System.String]::Copy('%(Identity)').ToLowerInvariant().Contains('ahwoo.brutal.glfw.native'))" />
+    </ItemGroup>
+  </Target>
+</Project>

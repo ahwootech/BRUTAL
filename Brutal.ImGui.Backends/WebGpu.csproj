@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Brutal.ImGui.WebGpu</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RootNamespace>Brutal.ImGuiApi.Backends</RootNamespace>
+    <IsPackable>true</IsPackable>
+    <Version>0.1.0-preview.1</Version>
+    <Authors>Liteboxnz</Authors>
+    <PackageId>LiteboxNZ.Brutal.ImGui.WebGpu</PackageId>
+    <Description>Unofficial Dear ImGui WebGPU renderer for BRUTAL. Loaded beside Ahwoo.Brutal.ImGui.Backends. Ahwoo does not ship or support this package.</Description>
+    <PackageReadmeFile>PackageReadme.md</PackageReadmeFile>
+    <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
+    <RepositoryUrl>https://github.com/Liteboxnz/BRUTAL</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="RendererBackends\WebGpuBackend.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Brutal.WebGPU\Brutal.WebGPU.csproj" />
+    <PackageReference Include="Ahwoo.Brutal.ImGui" Version="2026.10.3" />
+    <PackageReference Include="Ahwoo.Brutal.ImGui.Backends" Version="2026.10.3" />
+    <PackageReference Include="Ahwoo.BRUTAL.Glfw" Version="2026.10.5">
+      <ExcludeAssets>all</ExcludeAssets>
+    </PackageReference>
+    <PackageReference Include="Ahwoo.Brutal.Numerics" Version="2026.10.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\PackageReadme.md" Pack="true" PackagePath="\" />
+    <None Include="..\LICENSE.txt" Pack="true" PackagePath="\" />
+  </ItemGroup>
+</Project>

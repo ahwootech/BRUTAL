@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0-browser</TargetFramework>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <!-- browser-wasm still runs on the Mono runtime. Leaving this unset makes the
+         .NET 11 SDK look for a CoreCLR browser pack that this workload does not resolve. -->
+    <UseMonoRuntime>true</UseMonoRuntime>
+    <SelfContained>true</SelfContained>
+    <OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- .NET 11's wasm workload ships Emscripten 6, which removed -sUSE_WEBGPU.
+         emdawnwebgpu is the port that implements the current webgpu.h.
+         The workload cache is frozen, so the port has to download into a project cache. -->
+    <EmccExtraLDFlags>-sUSE_GLFW=3 --use-port=emdawnwebgpu</EmccExtraLDFlags>
+    <WasmCachePath>$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory), 'obj', 'emscripten-cache'))</WasmCachePath>
+    <WasmAllowUndefinedSymbols>true</WasmAllowUndefinedSymbols>
+    <WasmMainHTMLPath>$(MSBuildProjectDirectory)\index.html</WasmMainHTMLPath>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Brutal.WebGPU\Brutal.WebGPU.csproj" />
+    <ProjectReference Include="..\..\Brutal.ImGui.Backends\WebGpu.csproj" />
+    <ProjectReference Include="..\..\Brutal.Glfw\Brutal.Glfw.csproj" />
+    <!-- ImGui.Backends pulls the packaged GLFW assembly. A direct reference with no assets
+         lets the local project win, so the browser static constructor is the one that runs. -->
+    <PackageReference Include="Ahwoo.BRUTAL.Glfw" Version="2026.10.5">
+      <ExcludeAssets>all</ExcludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <!-- Statically linked Emscripten ports are only callable if their DllImport names are
+       registered before the wasm P/Invoke table is generated. Without "glfw", Glfw's
+       static constructor fails in NativeLibrary.Load and the page stays black. -->
+  <Target Name="AddBrowserPInvokeModules" BeforeTargets="_GenerateManagedToNative">
+    <ItemGroup>
+      <_WasmPInvokeModules Include="glfw" />
+      <_WasmPInvokeModules Include="webgpu" />
+      <_WasmPInvokeModules Include="emscripten" />
+    </ItemGroup>
+  </Target>
+</Project>
