@@ -25,8 +25,6 @@ public static class Platform
 
     static Platform()
     {
-        // Browser-wasm reports its own OS platform. Check it before the desktop families so a
-        // wasm run does not throw from this static constructor.
         if (OperatingSystem.IsBrowser())
             CurrentFamily = Family.Browser;
         else if (OperatingSystem.IsWindows())

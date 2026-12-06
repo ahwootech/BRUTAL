@@ -34,10 +34,6 @@ public static unsafe partial class Glfw
 
     static Glfw()
     {
-        // Emscripten links GLFW into the wasm module (-sUSE_GLFW=3). Load with
-        // AssemblyDirectory looks for a shared library file and misses that static
-        // P/Invoke table, which fails the type initializer before any window exists.
-        // The browser runtime resolves DllImport("glfw") against the table itself.
         if (!OperatingSystem.IsBrowser())
         {
             var glfwNative = NativeLibrary.Load(
@@ -57,8 +53,6 @@ public static unsafe partial class Glfw
             );
         }
 
-        // Static methods, not lambdas. The browser interpreter names reverse-P/Invoke thunks
-        // from the method, and a compiler-generated lambda name crashes that lookup.
         MonitorUnmanagedCallback = OnMonitor;
         JoystickUnmanagedCallback = OnJoystick;
         ErrorUnmanagedCallback = OnError;
@@ -71,8 +65,6 @@ public static unsafe partial class Glfw
             PInvoke.SetErrorCallback(ErrorUnmanagedCallback);
     }
 
-    // Same native return as the generated imports (the previous callback). A void return
-    // makes the wasm P/Invoke table emit a second, conflicting declaration of the symbol.
     [LibraryImport("glfw", EntryPoint = "glfwSetErrorCallback")]
     private static partial void* BrowserSetErrorCallback(delegate* unmanaged[Cdecl]<int, byte*, void> callback);
 
