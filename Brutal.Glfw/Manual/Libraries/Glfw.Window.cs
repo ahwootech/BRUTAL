@@ -598,26 +598,32 @@ public sealed unsafe partial class GlfwWindow : IDisposable, INullable
             GCHandle.Alloc(onCharMods),
         ];
 
-        Glfw.PInvoke.SetWindowSizeCallback(this, onWindowSize);
-        Glfw.PInvoke.SetWindowRefreshCallback(this, onRefresh);
-        Glfw.PInvoke.SetWindowPosCallback(this, onPosition);
-        Glfw.PInvoke.SetWindowMaximizeCallback(this, onMaximize);
-        Glfw.PInvoke.SetWindowIconifyCallback(this, onIconify);
-        Glfw.PInvoke.SetWindowFocusCallback(this, onFocus);
-        Glfw.PInvoke.SetWindowContentScaleCallback(this, onContentScale);
-        Glfw.PInvoke.SetWindowCloseCallback(this, onClose);
-        Glfw.PInvoke.SetScrollCallback(this, onScroll);
-        Glfw.PInvoke.SetScrollDetailCallback(this, onScrollDetail);
-        Glfw.PInvoke.SetTrackpadZoomCallback(this, onTrackpadZoom);
-        Glfw.PInvoke.SetTrackpadRotateCallback(this, onTrackpadRotate);
-        Glfw.PInvoke.SetMouseButtonCallback(this, onMouseButton);
-        Glfw.PInvoke.SetKeyCallback(this, onKey);
-        Glfw.PInvoke.SetFramebufferSizeCallback(this, onFramebufferSize);
-        Glfw.PInvoke.SetCursorPosCallback(this, onCursorPos);
-        Glfw.PInvoke.SetCursorEnterCallback(this, onCursorEnter);
-        Glfw.PInvoke.SetDropCallback(this, onDrop);
-        Glfw.PInvoke.SetCharCallback(this, onChar);
-        Glfw.PInvoke.SetCharModsCallback(this, onCharMods);
+        // Browser wasm rejects delegate callbacks that are not UnmanagedCallersOnly, and these
+        // closures close over the window. Several of the entry points are also absent from
+        // Emscripten 3.1.56. Input still arrives through PollEvents.
+        if (!OperatingSystem.IsBrowser())
+        {
+            Glfw.PInvoke.SetWindowSizeCallback(this, onWindowSize);
+            Glfw.PInvoke.SetWindowRefreshCallback(this, onRefresh);
+            Glfw.PInvoke.SetWindowPosCallback(this, onPosition);
+            Glfw.PInvoke.SetWindowMaximizeCallback(this, onMaximize);
+            Glfw.PInvoke.SetWindowIconifyCallback(this, onIconify);
+            Glfw.PInvoke.SetWindowFocusCallback(this, onFocus);
+            Glfw.PInvoke.SetWindowContentScaleCallback(this, onContentScale);
+            Glfw.PInvoke.SetWindowCloseCallback(this, onClose);
+            Glfw.PInvoke.SetScrollCallback(this, onScroll);
+            Glfw.PInvoke.SetScrollDetailCallback(this, onScrollDetail);
+            Glfw.PInvoke.SetTrackpadZoomCallback(this, onTrackpadZoom);
+            Glfw.PInvoke.SetTrackpadRotateCallback(this, onTrackpadRotate);
+            Glfw.PInvoke.SetMouseButtonCallback(this, onMouseButton);
+            Glfw.PInvoke.SetKeyCallback(this, onKey);
+            Glfw.PInvoke.SetFramebufferSizeCallback(this, onFramebufferSize);
+            Glfw.PInvoke.SetCursorPosCallback(this, onCursorPos);
+            Glfw.PInvoke.SetCursorEnterCallback(this, onCursorEnter);
+            Glfw.PInvoke.SetDropCallback(this, onDrop);
+            Glfw.PInvoke.SetCharCallback(this, onChar);
+            Glfw.PInvoke.SetCharModsCallback(this, onCharMods);
+        }
 
         Refresh();
     }
@@ -1694,7 +1700,10 @@ public sealed unsafe partial class GlfwWindow : IDisposable, INullable
     public void Refresh()
     {
         RefreshPosition();
-        RefreshTitle();
+        // Emscripten 3.1.56 does not export glfwGetWindowTitle. The title is already stored
+        // from CreateInfo.
+        if (!OperatingSystem.IsBrowser())
+            RefreshTitle();
         RefreshSize();
         RefreshCursorPos();
         RefreshShouldClose();

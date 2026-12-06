@@ -16,6 +16,10 @@ internal static class NativeLoader
     [ModuleInitializer]
     internal static void Register()
     {
+        // Emscripten links its OpenAL port (Web Audio) into the wasm module with -lopenal.
+        if (OperatingSystem.IsBrowser())
+            return;
+
         NativeLibrary.SetDllImportResolver(typeof(NativeLoader).Assembly, Resolve);
     }
 
